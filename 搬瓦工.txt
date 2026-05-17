@@ -1,0 +1,84 @@
+sudo passwd root
+
+
+--------------------------------------------------
+
+sudo apt update  && sudo apt upgrade -y
+sudo apt install squid -y
+sudo vim /etc/squid/squid.conf
+查找关键词
+/http_port 3128
+回车定位
+
+将 http_port 3128
+改为
+http_port 0.0.0.0:3128
+
+sudo service squid restart
+
+
+---------------------------------------------
+vi　乱码则
+方法一：安装vim full 版本：
+sudo apt-get remove vim-common
+sudo apt-get install vim
+
+------------------------------------------
+sudo apt-get install stunnel4 -y
+
+cd /etc/stunnel
+
+openssl req -new -x509 -days 3650 -nodes -out stunnel.pem -keyout stunnel.pem
+Generating a 2048 bit RSA private key
+
+配置Stunnel
+useradd -r -M stunnel
+mkdir /var/run/stunnel
+vi /etc/stunnel/stunnel.conf
+
+client = no
+[sproxy]
+accept = 7171
+connect = 127.0.0.1:3128
+cert = stunnel.pem
+
+启动stunnel服务
+stunnel
+
+----------------------------------------------
+
+PS：----重启服务器后需要恢复stuunel
+
+cd /etc/stunnel
+vi stunnel.pem
+:q!退出
+sudo service squid restart
+sudo stunnel
+
+
+即可！
+
+ps aux | grep stunnel
+kill PID号
+stunnel
+
+----------------------------------------------
+
+
+
+
+客户端，安装stunnel后配置：
+
+client = yes
+[sproxy]
+accept = 1111
+connect = 65.49.219.28:7171
+
+
+////65.49.219.28:7171是搬瓦工的IP和端口
+////端口1111是本地的端口，127.0.0.1:1111就能链接上科学上网
+
+
+
+
+
